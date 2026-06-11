@@ -2,8 +2,4 @@ package br.com.zenon;
 
 import java.math.BigDecimal;
 
-public class Customer {
-  private String name;
-  private BigDecimal oldBalance;
-  private BigDecimal newBalance;
-}
+public record Customer (String name, BigDecimal oldBalance, BigDecimal newBalance) {}
