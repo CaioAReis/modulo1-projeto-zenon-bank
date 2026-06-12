@@ -1,6 +1,7 @@
 package br.com.zenon;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -18,5 +19,15 @@ public class Main {
 
       IO.println(transaction1);
       IO.println(transaction2);
+
+      IO.println("---------------------------------------");
+
+      TransactionIngestor transactionIngestor = new TransactionIngestor();
+      List<Transaction> transactions = transactionIngestor.loadList("data/Arquivo.csv");
+
+      for (int i = 0; i < 10; i++) {
+        IO.println(transactions.get(i));
+      }
+
     }
 }
