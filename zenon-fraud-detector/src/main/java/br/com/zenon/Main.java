@@ -23,11 +23,8 @@ public class Main {
       IO.println("---------------------------------------");
 
       TransactionIngestor transactionIngestor = new TransactionIngestor();
-      List<Transaction> transactions = transactionIngestor.loadList("data/Arquivo.csv");
+      List<Transaction> transactions = transactionIngestor.loadList("data/Arquivo2.csv");
 
-      for (int i = 0; i < 10; i++) {
-        IO.println(transactions.get(i));
-      }
-
+      transactions.stream().limit(10).forEach(IO::println);
     }
 }
