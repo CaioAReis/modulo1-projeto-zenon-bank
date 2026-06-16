@@ -23,8 +23,32 @@ public class Main {
       IO.println("---------------------------------------");
 
       TransactionIngestor transactionIngestor = new TransactionIngestor();
-      List<Transaction> transactions = transactionIngestor.loadList("data/Arquivo2.csv");
+      List<Transaction> transactions = transactionIngestor.loadList("data/Arquivo.csv");
 
-      transactions.stream().limit(10).forEach(IO::println);
+      IO.println(transactions.size());
+
+      IO.println("---------------------------------------");
+
+      var fraudAnalyzer = new FraudAnalyzer(transactions);
+
+      long countFrauds = fraudAnalyzer.countFrauds();
+      IO.println("1. Total de Fraudes: " + countFrauds);
+
+      IO.println("2. Top 3 Fraudes de Maior Valor:");
+      fraudAnalyzer.topThreeFraudsAmount().stream().limit(3).forEach(transaction -> IO.println(transaction.amount()));
+
+      IO.println("3. Clientes Suspeitos:");
+      fraudAnalyzer.topFiveCustomersFlagged().forEach(customer -> IO.println(customer.name()));
+
+      BigDecimal prejudice = fraudAnalyzer.prejudice();
+      IO.println("4. Prejuízo Total: " + prejudice);
+
+      IO.println("5. Fraudes por Tipo:");
+      fraudAnalyzer.FraudsByType();
+
+
+
+
+
     }
 }
