@@ -2,6 +2,7 @@ package br.com.zenon;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -46,9 +47,24 @@ public class Main {
       IO.println("5. Fraudes por Tipo:");
       fraudAnalyzer.FraudsByType();
 
+      IO.println("---------------------------------------");
 
+      TransactionRepository transactionListRepository = new TransactionListRepository(transactions);
+      TransactionRepository transactionMapRepository = new TransactionMapRepository(transactions);
+      var originName = "C1868032458";
 
+      long startTimeList = System.nanoTime();
+      Optional<Transaction> transactionList = transactionListRepository.findByOriginName(originName);
+      long endTimeList = System.nanoTime();
+      IO.println("Tempo de busca - List (ms): " + (endTimeList - startTimeList) / 1_000_000.0);
+      transactionList.ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada para o cliente " + originName));
 
+      IO.println("---------------------------------------");
 
+      long startTimeMap = System.nanoTime();
+      Optional<Transaction> transactionMap = transactionListRepository.findByOriginName(originName);
+      long endTimeMap = System.nanoTime();
+      IO.println("Tempo de busca - Map (ms): " + (endTimeMap - startTimeMap) / 1_000_000.0);
+      transactionMap.ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada para o cliente " + originName));
     }
 }
