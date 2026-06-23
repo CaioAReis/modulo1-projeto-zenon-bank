@@ -23,7 +23,7 @@ public class TransactionIngestor {
       return lines
           .stream()
           .skip(1)
-          .limit(100_000)
+          .limit(10_000)
           .map(this::parseTransaction)
           .filter(Optional::isPresent)
           .map(Optional::get)
