@@ -14,4 +14,9 @@ public record TransactionListRepository(List<Transaction> list) implements Trans
   public Optional<Transaction> findByOriginName(String name) {
     return this.list.stream().filter(t -> t.origin().name().equals(name)).findFirst();
   }
+
+  @Override
+  public void saveAll(List<Transaction> transactions) {
+
+  }
 }
